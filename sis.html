@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For The Best Sister Ever ✨</title>
+  <link rel="stylesheet" href="sis.css">
+</head>
+<body>
+
+  <!-- Background glow orbs -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- Sparkles -->
+  <div class="sparkles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="main">
+    <p class="top-text">A little something special, just for you</p>
+
+    <h1 class="title">
+      <span>For My</span>
+      <span class="gradient-text">Amazing Sister</span>
+    </h1>
+
+    <div class="photo-card" id="photoCard">
+      <div class="photo-border">
+        <div class="photo">
+          <img src="sis.jpg" alt="My Sister">
+          <div class="shine"></div>
+          <div class="photo-glow"></div>
+        </div>
+      </div>
+
+      <div class="badge">⭐ Best Sister Ever ⭐</div>
+    </div>
+
+    <div class="message">
+      <p>
+        You are not just my sister —  
+        you are my biggest blessing, my forever friend,  
+        and one of the most special people in my life.
+      </p>
+
+      <p class="highlight">
+        Thank you for every laugh, every memory,  
+        and for always being there.  
+        <br>
+        Love you endlessly! ❤️✨
+      </p>
+    </div>
+
+    <button class="surprise-btn" id="surpriseBtn">
+      Click for a Surprise 🎉
+    </button>
+  </div>
+
+  <script>
+    const card = document.getElementById("photoCard");
+
+    // 3D photo movement on mouse
+    document.addEventListener("mousemove", (e) => {
+      const x = (window.innerWidth / 2 - e.clientX) / 35;
+      const y = (window.innerHeight / 2 - e.clientY) / 35;
+      card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+
+    document.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // Confetti surprise
+    document.getElementById("surpriseBtn").addEventListener("click", () => {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = ["#ff4dd2", "#ffd166", "#4dd2ff", "#a855f7", "#ffffff"][Math.floor(Math.random() * 5)];
+        confetti.style.animationDuration = 2.5 + Math.random() * 2 + "s";
+        confetti.style.animationDelay = Math.random() * 0.8 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    });
+  </script>
+
+</body>
+</html>
